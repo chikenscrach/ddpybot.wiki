@@ -6,12 +6,12 @@
 
 | 分類 | 說明 |
 | --- | --- |
-| [指令參考](Commands.md) | 使用者、管理員與 Bot owner 可用指令 |
-| [設定指南](Configuration.md) | 環境變數、一般設定與音樂參數 |
-| [音樂與 YouTube](Music-and-YouTube.md) | 播放流程、快取、403、cookies 與 PO Token |
-| [Owner Dashboard](Dashboard.md) | OAuth2、頁面功能、設定寫入與 Docker 啟用 |
-| [部署指南](Deployment.md) | Docker、本機部署、Discord 權限與 Intent |
-| [架構與開發](Architecture-and-Development.md) | 分層架構、技術棧、測試、CI 與日誌 |
+| [指令參考](/chikenscrach/ddpybot/wiki/Commands) | 使用者、管理員與 Bot owner 可用指令 |
+| [設定指南](/chikenscrach/ddpybot/wiki/Configuration) | 環境變數、一般設定與音樂參數 |
+| [音樂與 YouTube](/chikenscrach/ddpybot/wiki/Music-and-YouTube) | 播放流程、快取、403、cookies 與 PO Token |
+| [Owner Dashboard](/chikenscrach/ddpybot/wiki/Dashboard) | OAuth2、頁面功能、設定寫入與 Docker 啟用 |
+| [部署指南](/chikenscrach/ddpybot/wiki/Deployment) | Docker、本機部署、Discord 權限與 Intent |
+| [架構與開發](/chikenscrach/ddpybot/wiki/Architecture-and-Development) | 分層架構、技術棧、測試、CI 與日誌 |
 
 ## 功能概覽
 

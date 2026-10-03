@@ -65,4 +65,4 @@ cp setting.json.example setting.json
 
 `max_file_mb` 不應大於 `max_cache_mb`。快取目錄應專用於本 Bot，避免自動清理誤刪其他檔案。
 
-進一步的下載、cookies 與 PO Token 說明請見 [音樂與 YouTube](Music-and-YouTube.md)。
+進一步的下載、cookies 與 PO Token 說明請見 [音樂與 YouTube](/chikenscrach/ddpybot/wiki/Music-and-YouTube)。
