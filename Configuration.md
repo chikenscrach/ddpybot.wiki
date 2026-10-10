@@ -41,6 +41,12 @@ cp setting.json.example setting.json
 
 設定於啟動時載入；修改後通常需要重啟 Bot。
 
+## 啟動通知
+
+啟動通知預設停用，由具有「管理伺服器」權限的成員使用 `/startupnotify` 設定一個通知文字頻道或停用。各伺服器的設定獨立存於 `data/startup_notifications.db`，不屬於 `.env`、`setting.json` 或 Dashboard 設定頁的欄位。
+
+設定或更換頻道後，下次 Bot 啟動時才會發送通知。指令範例與權限需求請見 [指令參考](/chikenscrach/ddpybot/wiki/Commands)。
+
 ## MUSIC
 
 | 欄位 | 說明 | 預設 |

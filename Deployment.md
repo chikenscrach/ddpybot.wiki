@@ -42,6 +42,19 @@ docker compose -f docker-compose.yml -f docker-compose.cookies.yml up -d --build
 
 兩者可依需要同時加入。
 
+### 持久化與備份
+
+現有 Compose 將整個 `./data` 掛載到 `/app/data`，包含：
+
+| 路徑 | 保存內容 |
+| --- | --- |
+| `data/ping_count.db` | 隨機標記累計與事件紀錄 |
+| `data/startup_notifications.db` | 各伺服器的啟動通知頻道設定 |
+| `data/music_history.db` | 各伺服器的音樂播放紀錄 |
+| `data/music/` | 預設音檔快取 |
+
+重建容器時保留宿主機的 `data/`，啟動通知設定與播放紀錄便會保留；清理音樂快取不會刪除播放紀錄。備份前先停止 Bot，保存整個 `data/`，包含可能存在的 SQLite WAL 檔；日誌另存於 `logs/`。若啟用 Dashboard overlay，`data/config/setting.json` 也應一併保存。
+
 ## 本機執行
 
 建議環境：
@@ -96,3 +109,5 @@ uv run python main.py
 4. 使用音樂功能時 FFmpeg、Deno 與 yt-dlp 是否可用。
 5. `data/` 與 `logs/` 是否具備正確寫入權限。
 6. 若啟用 Dashboard，OAuth2 Redirect URL 與 `DASHBOARD_PUBLIC_URL` 是否完全一致。
+7. 若設定啟動通知，重新啟動後是否在指定文字頻道收到一次通知，且 Bot 具備查看頻道與傳送訊息權限。
+8. 音樂實際開始播放後，`/history` 是否能查到紀錄；更新前的播放紀錄不會自動補回。

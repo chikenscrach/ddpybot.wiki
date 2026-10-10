@@ -101,6 +101,18 @@ logs/bot.log
 
 ## 修改設定與資料
 
+主要持久化資料由下列服務管理：
+
+| 服務 | 檔案 | 職責 |
+| --- | --- | --- |
+| `services/database.py` 的 `PingDatabase` | `data/ping_count.db` | 隨機標記累計、事件與 Dashboard 區間分析 |
+| `services/database.py` 的 `StartupNotificationDatabase` | `data/startup_notifications.db` | 各伺服器的一個啟動通知頻道設定 |
+| `services/music_history.py` 的 `MusicHistoryDatabase` | `data/music_history.db` | 依伺服器與點歌者查詢實際開始播放的紀錄 |
+
+`cmds/startup.py` 處理通知設定與上線發送，以 Bot 實例上的 `startup_notifications_sent` 避免重新連線或重載 Cog 時重複通知。音樂服務在開始播放時寫入紀錄；Discord 的 `/history` 與 `views/music_history.py` 提供查詢及快速重播，Dashboard 則提供唯讀紀錄查詢。
+
+相關測試集中於 `tests/test_startup.py`、`tests/test_database.py`、`tests/test_music_history.py`、`tests/test_music_history_ui.py`、`tests/test_music_service.py` 與 `tests/test_dashboard_server.py`；固定資料瀏覽器測試另涵蓋 Ping 篩選／CSV 與音樂紀錄分頁。
+
 - `.env`：敏感資訊，不進版控。
 - `setting.json`：執行環境的一般設定，不應用範例值覆蓋既有部署設定。
 - `setting.json.example`：可提交的設定結構範例。
